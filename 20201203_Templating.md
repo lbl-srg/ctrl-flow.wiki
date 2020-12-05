@@ -23,5 +23,5 @@ All: Discussion on the pros and cons of each approach (30')
 
 ## Action items
 
-- LBL needs to investigate further the Modelica-based templating to validate that can meet its requirements. A prototype of a simplified AHU template will be developed.
+- LBL needs to investigate further the Modelica-based templating to validate that it can meet its requirements. A prototype of a simplified AHU template will be developed.
 - The UI/UX design process needs to be postponed as it will be strongly impacted by the choice of the templating approach.

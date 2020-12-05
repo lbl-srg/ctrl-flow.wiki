@@ -9,7 +9,7 @@ LBL: Presentation of the templating approach devised for Linkage based on a mini
 Modelon: Presentation of the templating approach based on Modelica (30')
 
 - Demo from the vehicle dynamics library 
-- Templating based on replaceable components that share a common interface. This allows a "graphical feedback" with the icon of each component being updated based on user selection (as opposed to a "wrapper class" with inner components being conditionally instantiated).
+- Templating based on replaceable components that share a common interface. This allows a "graphical feedback" with the icon of each component being updated based on user selection (as opposed to a "wrapper class" with inner components being conditionally instantiated based on an enumeration type propagated in the top-level interface class).
 - Connecting block connectors rely on expandable connectors, the connection lines are not displayed (no graphical annotation or transparent lines?).
 
 All: Discussion on the pros and cons of each approach (30')

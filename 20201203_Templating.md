@@ -18,7 +18,8 @@ All: Discussion on the pros and cons of each approach (30')
 - It can leverage Modelica tools for checking the template validity.
 - There are open questions regarding  
   - the parameter propagation that cannot be handled from the top-level interface class,
-  - the support for a variable connectivity structure between replaceable components (typical in HVAC systems, not addressed in the vehicle library), both in terms of fluid connectors and block connectors.
+  - the support for a variable connectivity structure between replaceable components (typical in HVAC systems, not addressed in the vehicle library), both in terms of fluid connectors and block connectors,
+  - the ability to build a UI for application engineers (HVAC and controls) rather than simulation experts when using only the Modelica language.
 
 ## Action items
 

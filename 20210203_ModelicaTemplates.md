@@ -1,0 +1,70 @@
+# Linkage - Modelica templates
+
+## Participants
+
+adam.perez@devetry.com, Allan Wintersieck <allan@devetry.com>, Bryan Eisenhower <bryan.eisenhower@modelon.com>, clement.coic@modelon.com, Hubertus Tummescheit <hubertus.tummescheit@modelon.com>, Jianjun Hu <jianjunhu@lbl.gov>, jonah@devetry.com, Leia Pitcher <leia@devetry.com>, logan@devetry.com, Michael Wetter <mwetter@lbl.gov>, Paul Ehrlich <paul@buildingintelligencegroup.com>, Antoine Gautier (writing the minutes).
+
+
+## Prototype
+
+The discussion is based on a first prototype developed for an air handling unit and available at https://github.com/lbl-srg/modelica-buildings/tree/issue1374_templateVAV/Buildings/Experimental/Templates/AHUs
+
+## Design principles for the interface classes
+
+### Conditional connectors
+
+There is an agreement on the fact that conditional fluid connectors in the interface class (that each configured model extends from) is valid with respect to this part of the specification.
+
+> Each reference is checked, whether it is a valid reference, e.g. the referenced object belongs to or is an instance, where all existing conditional declaration expressions evaluate to true or it is a constant in a package.
+
+So checking that the redeclared component is a subtype of the constraining class is done with all the fluid connectors considered present (even if the component removes them).
+
+### Expandable connectors
+
+Hubertus draws attention that using them in array instances requires caution. Especially the connected signal variables must have the same *type* among all array elements: for instance using `connector[1].yCoi` to control a variable speed DX coil (real signal) and `connector[2].yCoi` to control a staged DX coil (integer signal) is prohibited. Also the use of `Dialog(connectorSizing=true)` is discouraged (for instance Dymola does not support it properly).
+
+:warning: A test of the terminal bus expandable connector must be done by LBL with a controller based on G36 or ASHRAE 2006.
+
+### Variables supporting type introspection
+
+They are currently declared as constants. Modelon suggests to declare them as final parameters. Furthermore, they are necessarily evaluated by the tool so `Evaluate=true` is optional.
+
+## Propagation of parameters with records
+
+The proposed approach seems convoluted (requires the propagation of both the record type and the record instance).
+
+Modelon does not use replaceable records for parameterization of replaceable components. Most of the advanced parameter setting in their libraries rather relies on a proprietary mechanism to parse XML or JSON files.
+
+We can think of the following alternative approaches for Linkage.
+
+- Do not propagate parameters from subcomponents but only *expose* them in the parameter dialog box of the top-level system model. This is already the behavior in Dymola when the subcomponents are declared (or redeclared) with the `replaceable` keyword.
+
+  - This logic will limit the use of the templates in third-party editors (which will not provide the capability to assign parameters of subcomponents from the UI).
+
+- Keep the replaceable record class but not the replaceable record instance declaration in the template, and redeclare the record class as replaceable so that the enclosed parameters are still exposed in the UI when instantiating the configured model.
+
+  - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.datCoiCoo)`) requires that the top-level record `datAhu` satisfies the requirements for a package (only definitions of constants and classes), see
+
+    > If the class does not satisfy the requirements for a package, the lookup is restricted to encapsulated elements only.
+
+  - :warning: The logic implemented in Dymola is still not cristal clear. A redeclared (without `replaceable` keyword) record *type* is no more visible in the parameter dialog. However a redeclared subcomponent (also without `replaceable` keyword, for instance `redeclare Coils.WaterBased coiCoo`) can still be visited from the dialog box of the configured model (which is not the case for subcomponents simply declared non replaceable in the first place).
+
+- Have Linkage programmatically generate a Modelica code snippet in the configured model that propagates the parameters whenever the user modifies a subcomponent. This requires Linkage to dynamically visit the redeclared component and update the parameter dialog.
+
+  - Supporting that feature recursively might be complex. Specifying with an annotation which level should be propagated may reduce the complexity.
+
+- The complexity can be avoided by using `inner` and `outer` parameter records. However, this may only be used for subcomponents that are not instances of the same class since the `outer` declaration in this latter class imposes the same record *instance name* in the top-level class.
+
+## Vendor specific annotation
+
+The annotation to conditionally redeclare a component is considered as unnecessary for records and alternative approaches for parameter setting are rather encouraged.
+
+- However, it still appears needed for other use cases, such as instantiating a sensor when a specific control option is selected.
+
+The need to conditionally modify a `choices` annotation depending on the modification of another component at the same level appears as a requirement for Linkage. For instance the support of the following system design rule:
+
+> AHUs with a single common damper and OA measurement by Delta-P are not supported because OA measurements are not accurate in this configuration.
+
+would require to restrict the choices available to the user for the OA measurement device when the type of economizer is changed to single common damper.
+
+:warning: LBL must validate that this kind of vendor annotation can be supported by the Modelica to JSON translator.

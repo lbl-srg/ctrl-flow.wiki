@@ -38,23 +38,23 @@ Modelon does not use replaceable records for parameterization of replaceable com
 
 We can think of the following alternative approaches for Linkage.
 
-- Do not propagate parameters from subcomponents but only *expose* them in the parameter dialog box of the top-level system model. This is already the behavior in Dymola when the subcomponents are declared (or redeclared) with the `replaceable` keyword.
+1. Do not propagate parameters from subcomponents but only *expose* them in the parameter dialog box of the top-level system model. This is already the behavior in Dymola when the subcomponents are declared (or redeclared) with the `replaceable` keyword.
 
-  - This logic will limit the use of the templates in third-party editors (which will not provide the capability to assign parameters of subcomponents from the UI, except for replaceable subcomponents in Dymola for instance).
+    - This logic will limit the use of the templates in third-party editors (which will not provide the capability to assign parameters of subcomponents from the UI, except for replaceable subcomponents in Dymola for instance).
 
-- Keep the replaceable record class but not the replaceable record instance declaration in the template, and redeclare the record class as replaceable so that the enclosed parameters are still exposed in the UI when instantiating the configured model.
+2. Keep the replaceable record class but not the replaceable record instance declaration in the template, and redeclare the record class as replaceable so that the enclosed parameters are still exposed in the UI when instantiating the configured model.
 
-  - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.datCoiCoo)`) requires that the top-level record `datAhu` satisfies the requirements for a package (only definitions of constants and classes), see
+    - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.datCoiCoo)`) requires that the top-level record `datAhu` satisfies the requirements for a package (only definitions of constants and classes), see
 
-    > If the class does not satisfy the requirements for a package, the lookup is restricted to encapsulated elements only.
+      > If the class does not satisfy the requirements for a package, the lookup is restricted to encapsulated elements only.
 
-  - :warning: The logic implemented in Dymola is still not cristal clear. A redeclared (without `replaceable` keyword) record *type* is no more visible in the parameter dialog. However a redeclared subcomponent (also without `replaceable` keyword, for instance `redeclare Coils.WaterBased coiCoo`) can still be visited from the dialog box of the configured model (which is not the case for subcomponents simply declared non replaceable in the first place).
+    - :warning: The logic implemented in Dymola is still not cristal clear. A redeclared (without `replaceable` keyword) record *type* is no more visible in the parameter dialog. However a redeclared subcomponent (also without `replaceable` keyword, for instance `redeclare Coils.WaterBased coiCoo`) can still be visited from the dialog box of the configured model (which is not the case for subcomponents simply declared non replaceable in the first place).
 
-- Have Linkage programmatically generate a Modelica code snippet in the configured model that propagates the parameters whenever the user modifies a subcomponent. This requires Linkage to dynamically visit the redeclared component and update the parameter dialog.
+3. Have Linkage programmatically generate a Modelica code snippet in the configured model that propagates the parameters whenever the user modifies a subcomponent. This requires Linkage to dynamically visit the redeclared component and update the parameter dialog.
 
-  - Supporting that feature recursively might be complex. Specifying with an annotation which level should be propagated may reduce the complexity.
+    - Supporting that feature recursively might be complex. Specifying with an annotation which level should be propagated may reduce the complexity.
 
-- The complexity can be avoided by using `inner` and `outer` parameter records. However, this may only be used for subcomponents that are not instances of the same class since the `outer` declaration in this latter class imposes the same record *instance name* in the top-level class.
+4. The complexity can be avoided by using `inner` and `outer` parameter records. However, this may only be used for subcomponents that are not instances of the same class since the `outer` declaration in this latter class imposes the same record *instance name* in the top-level class.
 
 ## Vendor specific annotation
 

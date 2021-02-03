@@ -7,7 +7,7 @@ adam.perez@devetry.com, Allan Wintersieck <allan@devetry.com>, Bryan Eisenhower 
 
 ## Prototype
 
-The discussion is based on a first prototype developed for an air handling unit and available at https://github.com/lbl-srg/modelica-buildings/tree/issue1374_templateVAV/Buildings/Experimental/Templates/AHUs
+The discussion is based on a first template prototype developed for an air handling unit and available at https://github.com/lbl-srg/modelica-buildings/tree/issue1374_templateVAV/Buildings/Experimental/Templates/AHUs
 
 ## Design principles for the interface classes
 

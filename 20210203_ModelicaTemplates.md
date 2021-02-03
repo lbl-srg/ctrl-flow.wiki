@@ -2,7 +2,7 @@
 
 ## Participants
 
-Adam Perez <adam.perez@devetry.com>, Bryan Eisenhower <bryan.eisenhower@modelon.com>, Clément Coic <clement.coic@modelon.com>, Hubertus Tummescheit <hubertus.tummescheit@modelon.com>, Jianjun Hu <jianjunhu@lbl.gov>, jonah@devetry.com, Logan <logan@devetry.com>, 
+Bryan Eisenhower <bryan.eisenhower@modelon.com>, Clément Coic <clement.coic@modelon.com>, Hubertus Tummescheit <hubertus.tummescheit@modelon.com>, Jianjun Hu <jianjunhu@lbl.gov>, jonah@devetry.com, Logan <logan@devetry.com>, 
 Jonah <jonah@devetry.com>, Michael Wetter <mwetter@lbl.gov>, Paul Ehrlich <paul@buildingintelligencegroup.com>, Antoine Gautier <agautier@lbl.gov> (writing the minutes).
 
 

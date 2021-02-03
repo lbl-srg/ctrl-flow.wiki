@@ -39,7 +39,7 @@ We can think of the following alternative approaches for Linkage.
 
 - Do not propagate parameters from subcomponents but only *expose* them in the parameter dialog box of the top-level system model. This is already the behavior in Dymola when the subcomponents are declared (or redeclared) with the `replaceable` keyword.
 
-  - This logic will limit the use of the templates in third-party editors (which will not provide the capability to assign parameters of subcomponents from the UI).
+  - This logic will limit the use of the templates in third-party editors (which will not provide the capability to assign parameters of subcomponents from the UI, except for replaceable subcomponents in Dymola for instance).
 
 - Keep the replaceable record class but not the replaceable record instance declaration in the template, and redeclare the record class as replaceable so that the enclosed parameters are still exposed in the UI when instantiating the configured model.
 

@@ -61,7 +61,7 @@ The annotation to conditionally redeclare a component is considered as unnecessa
 
 - However, it still appears needed for other use cases, such as instantiating a sensor when a specific control option is selected.
 
-The need to conditionally modify a `choices` annotation depending on the modification of another component at the same level appears as a requirement for Linkage. For instance the support of the following system design rule:
+The need to conditionally modify a `choices` annotation depending on the modification of another component at the same level appears as a requirement for Linkage. For instance, supporting the following system design rule:
 
 > AHUs with a single common damper and OA measurement by Delta-P are not supported because OA measurements are not accurate in this configuration.
 

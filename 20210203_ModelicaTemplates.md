@@ -50,7 +50,7 @@ We can think of the following alternative approaches for Linkage.
 
     - :warning: The logic implemented in Dymola is still not cristal clear. A redeclared (without `replaceable` keyword) record *type* is no more visible in the parameter dialog. However a redeclared subcomponent (also without `replaceable` keyword, for instance `redeclare Coils.WaterBased coiCoo`) can still be visited from the dialog box of the configured model (which is not the case for subcomponents simply declared non replaceable in the first place).
 
-3. Have Linkage programmatically generate a Modelica code snippet in the configured model that propagates the parameters whenever the user modifies a subcomponent. This requires Linkage to dynamically visit the redeclared component and update the parameter dialog.
+3. Have Linkage programmatically generate a Modelica code snippet in the configured model that propagates the parameters whenever the user modifies a subcomponent. This requires Linkage to dynamically visit the redeclared component, generate the code snippet and interpret it to update the parameter dialog.
 
     - Supporting that feature recursively might be complex. Specifying with an annotation which level should be propagated may reduce the complexity.
 

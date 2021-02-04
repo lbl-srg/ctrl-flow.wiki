@@ -49,6 +49,14 @@ We can think of the following alternative approaches for Linkage.
     - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.RecordCoiCoo)`) is not possible.    
       So there is little value associated with this approach.
 
+    - It should be possible if we packaged all the records into a master record that gets propagated. However:
+      
+      - This master record must satisfy the requirements for a package (only definitions of constants and classes), see
+
+        > If the class does not satisfy the requirements for a package, the lookup is restricted to encapsulated elements only.
+
+      - In the parameter dialog of the configured model all the records would be grouped under that master record and no more associated with each subcomponent.
+
 3. Have Linkage programmatically generate a Modelica code snippet in the configured model that propagates the parameters whenever the user modifies a subcomponent. This requires Linkage to dynamically visit the redeclared component (which is needed anyway for exposing parameters from different composition levels), generate the code snippet and interpret it to update the parameter dialog.
 
     - Supporting that feature recursively might be complex. Specifying with an annotation which level should be propagated may reduce the complexity.

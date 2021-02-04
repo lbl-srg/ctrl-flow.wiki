@@ -49,13 +49,11 @@ We can think of the following alternative approaches for Linkage.
     - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.RecordCoiCoo)`) is not possible.    
       So there is little value associated with this approach.
 
-
-
 3. Have Linkage programmatically generate a Modelica code snippet in the configured model that propagates the parameters whenever the user modifies a subcomponent. This requires Linkage to dynamically visit the redeclared component (which is needed anyway for exposing parameters from different composition levels), generate the code snippet and interpret it to update the parameter dialog.
 
     - Supporting that feature recursively might be complex. Specifying with an annotation which level should be propagated may reduce the complexity.
 
-    - This also requires to be further specified because we would have two concurrent mechanisms to assign parameter values: one through the binding at the declaration of the subcomponent (Dymola provides this option for a replaceable subcomponent), the other one through the parameter assignment at the top level and the programmatic binding. One should not overwrite the other.
+    - This also requires to be further specified because we would have two concurrent mechanisms to assign parameter values: one through the binding at at the level of the subcomponent declaration (Dymola provides this option for a replaceable subcomponent), the other one through the parameter assignment at the top level and the programmatic propagation. One should not overwrite the other.
 
 4. The complexity can be avoided by using `inner` and `outer` parameter records. However, this may only be used for subcomponents that are not instances of the same class since the `outer` declaration in this latter class imposes the same record *instance name* in the top-level class. For instance, a supply and return fan using the same fan model would require two classes differing only by the instance name of the record they use.
 

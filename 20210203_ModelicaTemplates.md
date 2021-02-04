@@ -34,7 +34,7 @@ They are currently declared as constants. Modelon suggests to declare them as fi
 
 The proposed approach seems convoluted (requires the propagation of both the record type and the record instance).
 
-Modelon does not use replaceable records for parameterization of replaceable components. Most of the advanced parameter setting in their libraries rather relies on a proprietary mechanism to parse XML or JSON files.
+Modelon does not use replaceable records for parameterization of replaceable components. Parameter setting in their libraries rather relies on a mechanism to parse XML or JSON files, or users simply go to the component level in order to parameterize the chosen class, i.e. propagation up (or parameterization by reading an external configuration file) is not really necessary. This method would work fine in the Linkage case (where we can display lower level parameters at the top level), but raises questions when it comes to parameterizing a whole building simulation model (the Buildings Library example models typically rely on top-level parameters or records).
 
 We can think of the following alternative approaches for Linkage.
 

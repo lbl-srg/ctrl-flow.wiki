@@ -42,15 +42,14 @@ We can think of the following alternative approaches for Linkage.
 
     - This logic will limit the use of the templates in third-party editors (which will not provide the capability to assign parameters of subcomponents from the UI, except for replaceable subcomponents in Dymola for instance).
 
+    - :warning: The logic implemented in Dymola is still not cristal clear. A redeclared (without `replaceable` keyword) record *type* is no more visible in the parameter dialog. However a redeclared subcomponent (also without `replaceable` keyword, for instance `redeclare Coils.WaterBased coiCoo`) can still be visited from the dialog box of the configured model (which is not the case for subcomponents simply declared non replaceable in the first place).
+
 2. Keep the replaceable record class but not the replaceable record instance declaration in the template, and redeclare the record class as replaceable so that the enclosed parameters are still exposed in the UI when instantiating the configured model.
 
-    - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.RecordCoiCoo)`) requires that the top-level record `datAhu` satisfies the requirements for a package (only definitions of constants and classes), see
-
-      > If the class does not satisfy the requirements for a package, the lookup is restricted to encapsulated elements only.
-      
+    - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.RecordCoiCoo)`) is not possible.    
       So there is little value associated with this approach.
 
-    - :warning: The logic implemented in Dymola is still not cristal clear. A redeclared (without `replaceable` keyword) record *type* is no more visible in the parameter dialog. However a redeclared subcomponent (also without `replaceable` keyword, for instance `redeclare Coils.WaterBased coiCoo`) can still be visited from the dialog box of the configured model (which is not the case for subcomponents simply declared non replaceable in the first place).
+
 
 3. Have Linkage programmatically generate a Modelica code snippet in the configured model that propagates the parameters whenever the user modifies a subcomponent. This requires Linkage to dynamically visit the redeclared component (which is needed anyway for exposing parameters from different composition levels), generate the code snippet and interpret it to update the parameter dialog.
 

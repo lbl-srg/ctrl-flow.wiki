@@ -55,6 +55,8 @@ We can think of the following alternative approaches for Linkage.
 
     - Supporting that feature recursively might be complex. Specifying with an annotation which level should be propagated may reduce the complexity.
 
+    - It also requires to be further specified because we would have two concurrent mechanisms to assign parameter values: one through the binding at the declaration of the subcomponent (Dymola provides this option for a replaceable subcomponent), the other one through the parameter assignment at the top level and the programmatic binding. One should not overwrite the other.
+
 4. The complexity can be avoided by using `inner` and `outer` parameter records. However, this may only be used for subcomponents that are not instances of the same class since the `outer` declaration in this latter class imposes the same record *instance name* in the top-level class. For instance, a supply and return fan using the same fan model would require two classes differing only by the instance name of the record they use.
 
 ## Vendor specific annotation

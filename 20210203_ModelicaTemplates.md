@@ -44,7 +44,7 @@ We can think of the following alternative approaches for Linkage.
 
 2. Keep the replaceable record class but not the replaceable record instance declaration in the template, and redeclare the record class as replaceable so that the enclosed parameters are still exposed in the UI when instantiating the configured model.
 
-    - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.datCoiCoo)`) requires that the top-level record `datAhu` satisfies the requirements for a package (only definitions of constants and classes), see
+    - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.RecordCoiCoo)`) requires that the top-level record `datAhu` satisfies the requirements for a package (only definitions of constants and classes), see
 
       > If the class does not satisfy the requirements for a package, the lookup is restricted to encapsulated elements only.
       

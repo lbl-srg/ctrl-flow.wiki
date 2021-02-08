@@ -2,7 +2,7 @@
 
 ## Participants
 
-Bryan Eisenhower <bryan.eisenhower@modelon.com>, Clément Coic <clement.coic@modelon.com>, Hubertus Tummescheit <hubertus.tummescheit@modelon.com>, Jianjun Hu <jianjunhu@lbl.gov>, jonah@devetry.com, Logan <logan@devetry.com>, 
+Bryan Eisenhower <bryan.eisenhower@modelon.com>, Clément Coic <clement.coic@modelon.com>, Hubertus Tummescheit <hubertus.tummescheit@modelon.com>, Jianjun Hu <jianjunhu@lbl.gov>, jonah@devetry.com, Logan <logan@devetry.com>,
 Jonah <jonah@devetry.com>, Michael Wetter <mwetter@lbl.gov>, Paul Ehrlich <paul@buildingintelligencegroup.com>, Antoine Gautier <agautier@lbl.gov> (writing the minutes).
 
 
@@ -46,11 +46,11 @@ We can think of the following alternative approaches for Linkage.
 
 2. Keep the replaceable record class but not the replaceable record instance declaration in the template, and redeclare the record class as replaceable so that the enclosed parameters are still exposed in the UI when instantiating the configured model.
 
-    - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.RecordCoiCoo)`) is not possible.    
+    - This will allow propagating *down* parameters from the configured model to its subcomponents. However, propagating *up* parameters from an instance of the configured model to a simulation model requires a binding, and binding the record *type* to a subcomponent of a top-level record (e.g. `ahu(redeclare record RecordCoiCoo=datAhu.RecordCoiCoo)`) is not possible.
       So there is little value associated with this approach.
 
     - It should be possible if we packaged all the records into a master record that gets propagated. However:
-      
+
       - This master record must satisfy the requirements for a package (only definitions of constants and classes), see
 
         > If the class does not satisfy the requirements for a package, the lookup is restricted to encapsulated elements only.
@@ -61,7 +61,26 @@ We can think of the following alternative approaches for Linkage.
 
     - Supporting that feature recursively might be complex. Specifying with an annotation which level should be propagated may reduce the complexity.
 
-    - This also requires to be further specified because we would have two concurrent mechanisms to assign parameter values: one through the binding at at the level of the subcomponent declaration (Dymola provides this option for a replaceable subcomponent), the other one through the parameter assignment at the top level and the programmatic propagation. One should not overwrite the other.
+    - This also requires to be further specified because we would have two concurrent mechanisms to assign parameter values:
+
+      - One through the binding at the level of the subcomponent declaration (Dymola provides this option for a replaceable subcomponent), for instance
+
+            model AhuCoolingCoilDiscretized
+              extends VAVSingleDuct(
+                redeclare Coils.WaterBased coiCoo(
+                  redeclare Coils.HeatExchangers.Discretized coi(
+                    hex(UA_nominal=500))));  // Binding by the user through Dymola UI
+
+      - The other one through the parameter assignment at the top level and the programmatic propagation, for instance
+
+            model AhuCoolingCoilDiscretized
+              extends VAVSingleDuct(
+                UA_nominal=500,  // Linkage programmatic declaration, binding by the user through Linkage UI
+                redeclare Coils.WaterBased coiCoo(
+                  redeclare Coils.HeatExchangers.Discretized coi(
+                    hex(UA_nominal=UA_nominal))));  // Linkage programmatic propagation
+
+      - One should not overwrite the other.
 
 4. The complexity can be avoided by using `inner` and `outer` parameter records. However, this may only be used for subcomponents that are not instances of the same class since the `outer` declaration in this latter class imposes the same record *instance name* in the top-level class. For instance, a supply and return fan using the same fan model would require two classes differing only by the instance name of the record they use.
 

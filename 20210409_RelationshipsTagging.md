@@ -1,13 +1,16 @@
 # System relationships and tagging
 
-This is not a hard requirement for Phase I (control specification workflow), but ultimately necessary to implement the system-level controls or generate a simulation model. 
-The relationship definition should be entered through a dedicated screen in Linkage UI, once the different system configurations are defined.
+This is not a hard requirement for Phase I (control specification workflow), but ultimately necessary to implement the system-level controls, or generate a simulation model and the structure of the system parameter file (see https://github.com/lbl-srg/modelica-buildings/blob/issue1374_templates/Buildings/Resources/Data/Templates/Validation/systems.json). 
 
-Below is a simplified mockup of this screen, where "configuration" refers to the system layout and control definition as it is specified from the templates.
+The relationship definition should be entered through a dedicated screen in Linkage UI, once the different system configurations are defined.
+This screen should be optional as designer may want to avoid this detailed specification.
+
+Below is a simplified mockup of the data to be input, where "configuration" refers to the system layout and control definition as it is specified from the templates.
 
 This requires the following data to be included in each template:
 
-- 
+- the system type that the template represents (may be inferred from the `within` clause),
+- the system type(s) that the template requires to be connected to: this should traverse different levels of composition, for instance a VAV box with reheat may require HHW supply or not depending on the type of the reheat coil (electric or water-based). This may be specified through a class-level vendor annotation. 
 
 Primary systems
 

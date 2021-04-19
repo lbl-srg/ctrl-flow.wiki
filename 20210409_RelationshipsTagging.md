@@ -35,7 +35,7 @@ Terminal units
 
 | System tag   | Configuration    |  Type | HHW supply | CHW supply | Air supply | Zone group |
 | ----------- | ----------- | ----------- |----------- |----------- |----------- |----------- |
-| Box_1     | VAVBoxReheat1   | VAV box with reheat |    | HH_1          | N/A | AHU_1 | First-floor |
+| Box_1     | VAVBoxReheat1   | VAV box with reheat |    HH_1          | N/A | AHU_1 | First-floor |
 | Box_2    | VAVBoxReheat1        | VAV box with reheat | HH_1          | N/A | AHU_1 | First-floor |
 | Box_3    | VAVBoxCooling1       | VAV box cooling only | N/A          | N/A | AHU_1 | Second-floor |
 | ...    | VAVBoxCooling1       | VAV box cooling only | N/A          | N/A | AHU_1 | Second-floor |

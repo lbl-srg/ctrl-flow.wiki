@@ -6,7 +6,7 @@ GH Link to the development branch https://github.com/lbl-srg/modelica-buildings/
 
 ### Partial models and connectors defining the component interfaces
 
-- Use of nested expandable connectors
+#4 Use of nested expandable connectors
 
 [Hubertus] 
 > Nested expandable connectors are complex. We use them sometimes, but debugging is hard, and I would use them sparingly. 

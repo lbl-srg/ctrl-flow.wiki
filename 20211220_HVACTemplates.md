@@ -30,6 +30,6 @@ See https://github.com/modelica-3rdparty/ExternData/issues/39.
 
 Array components:
 
-- Limitation to same type
+- Limitation to same type, e. g., no electric and absorption chiller in same CHW plant (fallback: container or wrapper class)
 - Parameterization with various records
 

@@ -28,5 +28,8 @@ See https://github.com/modelica-3rdparty/ExternData/issues/39.
 
 ### Various implementation details and warnings or errors we get depending on the Modelica tool being used
 
-Parameterization of array components with records
+Array components:
+
+- Limitation to same type
+- Parameterization with various records
 

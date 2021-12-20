@@ -45,7 +45,7 @@ Where is is specified that it must be literal? Is it tool specific?
 
 See https://github.com/modelica/ModelicaSpecification/issues/2373
 
-> Technically there are a number of variants:
+> [Hans Olsson @ DS] Technically there are a number of variants:
     - We store a value for attributes in models - they must currently be literal; but it is not really part of the symbolic processing; and we can just decide to not store it (as for start).
     - Unit-checking currently requires literal values for unit and displayUnit.
     - We use attributes like min/max/fixed/stateSelect during symbolic processing.

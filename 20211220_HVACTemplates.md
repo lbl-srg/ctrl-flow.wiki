@@ -135,6 +135,9 @@ See https://drive.google.com/file/d/1MIZZn93fg6QSprisSEd_BHmfMIFjFNWq/view?usp=s
 [Hubertus]
 > For that, I think we need to look at the current concept from Devetry, and what the gap is between the JSON format as it exists, and what is missing in that from a UI runtime perspective. I think it is quite hard to do this well without the compiler if you want to use the full power of templating. For a fixed library version it should be possible to pre-compute a lot of the information needed in the UI. We do that with Modelon Impact: a lot of information about the AST is precomputed, and stored in JSON, to make the UI faster. It does help quite a bit. However, in the full Impact UI we need to support a much larger scope of UI operations.
 
+Is there a standard way to represent the abstract syntax tree of the loaded libraries? Some example would be useful.
+
+
 ## Miscellaneous
 
 ### Array components
@@ -142,6 +145,13 @@ See https://drive.google.com/file/d/1MIZZn93fg6QSprisSEd_BHmfMIFjFNWq/view?usp=s
 - Limitation to same type, e. g., no electric and absorption chiller in same CHW plant (fallback: container or wrapper class)
 
 - Parameterization with various records
+
+
+### Integration of SVG icons
+
+Graphical feedback on actual system configuration possible at UI runtime with Dymola when using full class names only.
+
+See complex example in `Buildings.Templates.AirHandlersFans.Components.OutdoorReliefReturnSection.Interfaces.PartialOutdoorReliefReturnSection`.
 
 
 ### Unit conversion and default unit
@@ -169,3 +179,8 @@ Warning at line 15, column 3, in model 'Buildings.Templates.AirHandlersFans.Comp
 This is the case for all parameters declared with `outer`.
 
 Comment on `outer` components?
+
+### Improved Class Parameterization and Class Generation
+
+The propositions from Dirk Zimmer would make things so much easier: https://ep.liu.se/ecp/047/004/ecp4710004.pdf
+

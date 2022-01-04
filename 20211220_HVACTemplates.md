@@ -13,6 +13,8 @@ Hubertus will provide feedback from Modelon compiler developers on
 - the construct with the protected external object within the read functions (currently yielding a compliance error with OCT r26747), see https://github.com/modelica-3rdparty/ExternData/blob/master/ExternData/package.mo#L620,
 - the way the `nominal` attribute is handled by OCT and whether it is evaluated at compile time or not.
 
+  > [EDIT: Answer from Hubertus] Nominals can be set through parameters, that should work all as expected: nominal is not evaluated at compile time.
+
 Antoine will
 
 - open a PR on ExternData to flag the read functions as `impure`,
